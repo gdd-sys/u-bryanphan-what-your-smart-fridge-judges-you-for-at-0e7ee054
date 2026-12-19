@@ -62,6 +62,9 @@ def main() -> int:
     if written != ENTRY + "\n":
         raise ValueError("readback does not match the validated entry")
     validate(written.strip())
+    # The joke needs the escalation to land before the punchline:
+    # "visit four" must appear before "visiting one".
+    assert ENTRY.index("visit four") < ENTRY.index("visiting one")
 
     print(f"Wrote {OUTPUT_PATH} ({len(ENTRY)} chars, 1 sentence):")
     print(ENTRY)
